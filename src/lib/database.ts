@@ -8,6 +8,7 @@ const globalForPostgres = globalThis as typeof globalThis & {
 
 export function getDatabasePool(): Pool {
   const connectionString = process.env.DATABASE_URL;
+
   if (!connectionString) {
     throw new Error("DATABASE_URL is not configured.");
   }
@@ -18,9 +19,7 @@ export function getDatabasePool(): Pool {
       max: 5,
       idleTimeoutMillis: 30_000,
       connectionTimeoutMillis: 8_000,
-      ssl: process.env.DATABASE_SSL === "true"
-        ? { rejectUnauthorized: process.env.DATABASE_SSL_REJECT_UNAUTHORIZED !== "false" }
-        : undefined
+      ssl: { rejectUnauthorized: true },
     });
   }
 
